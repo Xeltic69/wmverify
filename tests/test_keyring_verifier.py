@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,29 @@ from wmverify.keyring import KeyEntry, Keyring, KeyringError, KeySource, generat
 from wmverify.verifier import Verifier
 
 from .conftest import ids_to_text, sglang_tokens, vllm_tokens
+
+
+def test_unicode_normalization_changes_token_ids_and_score(tmp_path: Path):
+    from tokenizers import Tokenizer
+    from tokenizers.models import WordLevel
+
+    # An offline tokenizer with distinct IDs for visually equivalent spellings.
+    original = "cafe\u0301"
+    normalized = unicodedata.normalize("NFC", original)
+    assert normalized == "caf\u00e9" and original != normalized
+    tok = Tokenizer(WordLevel({original: 0, normalized: 1, "[UNK]": 2}, unk_token="[UNK]"))
+    tok.save(str(tmp_path / "unicode.json"))
+    keyring = Keyring(tokenizers={"unicode": {"file": "unicode.json"}}, path=tmp_path / "keyring.json")
+    keyring.add(KeyEntry("test-key", "vllm/gumbel/philox4x32-10-v1", KeySource(key="42"), "unicode"))
+    verifier = Verifier(keyring)
+
+    assert verifier.tokenizers.encode("unicode", original) == [0]
+    assert verifier.tokenizers.encode("unicode", normalized) == [1]
+    raw = verifier.verify(text=original).best.result
+    nfc = verifier.verify(text=normalized).best.result
+    direct = verifier.verify(token_ids=[0], tokenizer="unicode").best.result
+    assert raw.log_p_value == direct.log_p_value
+    assert raw.log_p_value != nfc.log_p_value
 
 
 def test_roundtrip_and_no_key_in_public_view(ring: Keyring):

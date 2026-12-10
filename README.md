@@ -224,6 +224,25 @@ Not tested: text actually produced by a running vLLM or SGLang server (no GPU
 was available). vLLM's goldens and SGLang's documented contract are the
 compatibility evidence.
 
+## Troubleshooting tokenization
+
+If detection differs between the original output and a copied or stored version,
+check that the tokenizer file/revision matches the generating model and that the
+text reached it unchanged, including whitespace and Unicode code points. Visually
+identical text can have different encodings: `"cafe\u0301"` (a combining accent)
+becomes `"caf\u00e9"` under NFC normalization. With a tokenizer that distinguishes
+these spellings, the token IDs and detection score change. A tokenizer's own
+normalizer may map both spellings to the same IDs; the effect is tokenizer-specific.
+
+Preserve the original text and the tokenizer's normalizer configuration rather
+than adding normalization before verification. If generation-time token IDs are
+available, compare them with `TokenizerRegistry.encode()`; the library also accepts
+`Verifier.verify(token_ids=ids, tokenizer=name)` to avoid retokenization. A changed
+score alone does not prove a watermark or its absence, especially on short text.
+
+The offline regression `test_unicode_normalization_changes_token_ids_and_score`
+demonstrates the difference with a tiny local tokenizer and a public test key.
+
 ## Limitations and documented assumptions
 
 - **SynthID-Text is not supported yet** (planned for v0.2, together with a
