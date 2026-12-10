@@ -67,6 +67,21 @@ wmverify detect-raw --scheme sglang/gumbel/murmur3-x86_32-v1 --key 0123456789abc
     --param context_window=4 --token-ids "[151644, 872, 198, ...]"
 ```
 
+For a self-contained HTTP walkthrough, install the server extra and run
+[examples/http_api.py](examples/http_api.py):
+
+```bash
+pip install -e ".[server]"  # from a clone
+python examples/http_api.py
+# verdict: watermark_detected
+```
+
+It starts a server on an OS-assigned loopback port, posts synthetic watermarked
+text to `/v1/detect`, prints the public verdict and stops the server. It uses a
+public test key and toy word-to-ID encoder; no model download or real key is
+needed. Real deployments must use the generating model's tokenizer and their
+own keyring.
+
 ## Library
 
 ```python
