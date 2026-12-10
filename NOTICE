@@ -1,0 +1,7 @@
+wmverify re-implements, without copying code, algorithms published by:
+
+- vLLM (Apache-2.0, copyright contributors to the vLLM project):
+  Philox watermark PRF input mapping, Gumbel and dual-key Gumbel detection.
+  tests/vectors/vllm_goldens.json is a derived subset of vLLM's
+  tests/watermarking/watermarking_goldens.json (Apache-2.0).
+- SGLang (Apache-2.0): the documented Gumbel watermark hash contract.

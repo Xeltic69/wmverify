@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wmverify"
+version = "0.1.0"
+description = "Vendor-neutral detection service and library for engine-native LLM text watermarks (vLLM, SGLang)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Xeltic69 and contributors" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "tokenizers>=0.15"]
+keywords = ["watermark", "llm", "vllm", "sglang", "ai-act", "detection", "gumbel"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn>=0.27"]
+dev = ["pytest>=8", "ruff>=0.6", "mmh3>=4", "httpx>=0.27", "fastapi>=0.110", "uvicorn>=0.27"]
+
+[project.scripts]
+wmverify = "wmverify.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Xeltic69/wmverify"
+Issues = "https://github.com/Xeltic69/wmverify/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wmverify"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
