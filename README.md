@@ -1,6 +1,10 @@
 # wmverify
 
 [![CI](https://github.com/Xeltic69/wmverify/actions/workflows/ci.yml/badge.svg)](https://github.com/Xeltic69/wmverify/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Xeltic69/wmverify?sort=semver)](https://github.com/Xeltic69/wmverify/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Language](https://img.shields.io/github/languages/top/Xeltic69/wmverify)
+[![Last commit](https://img.shields.io/github/last-commit/Xeltic69/wmverify)](https://github.com/Xeltic69/wmverify/commits/main)
 
 A self-hosted detection service and Python library for **engine-native LLM text
 watermarks**: the vLLM Gumbel/Philox scheme and the SGLang Gumbel/MurmurHash3
