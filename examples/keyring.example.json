@@ -1,0 +1,43 @@
+{
+  "format": "wmverify-keyring/1",
+  "tokenizers": {
+    "qwen3": {"pretrained": "Qwen/Qwen3-8B"},
+    "llama": {"file": "tokenizers/llama-3.1-tokenizer.json"}
+  },
+  "keys": [
+    {
+      "id": "vllm-prod-2026-08",
+      "scheme": "vllm/gumbel/philox4x32-10-v1",
+      "key_file": "/run/secrets/watermark_key_2026_08",
+      "tokenizer": "qwen3",
+      "params": {"context_width": 4},
+      "status": "retired",
+      "valid_from": "2026-08-02",
+      "retired_at": "2026-11-30",
+      "note": "vLLM main @ 2026-08, single-key Gumbel"
+    },
+    {
+      "id": "vllm-prod-2026-12",
+      "scheme": "vllm/dual_key_gumbel/philox4x32-10-v1",
+      "key_env": "WATERMARK_KEY_2026_12",
+      "tokenizer": "qwen3",
+      "params": {"context_width": 4, "alpha": 0.1},
+      "status": "active",
+      "valid_from": "2026-12-01",
+      "retired_at": null,
+      "note": "speculative decoding enabled"
+    },
+    {
+      "id": "sglang-eu-1",
+      "scheme": "sglang/gumbel/murmur3-x86_32-v1",
+      "key_file": "/run/secrets/sglang_key_a",
+      "key_b_file": "/run/secrets/sglang_key_b",
+      "tokenizer": "llama",
+      "params": {"context_window": 4, "mixing_probability": 0.5},
+      "status": "active",
+      "valid_from": "2026-09-15",
+      "retired_at": null,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "chunk_words": 300,
+  "fpr": {
+    "gutenberg-en": {
+      "documents": 1413,
+      "keys": {
+        "q-vllm-cw4": {
+          "fpr@0.05": 0.052370842179759375,
+          "fpr@0.01": 0.014154281670205236,
+          "flagged@0.01": 20,
+          "wilson95@0.01": 0.0218,
+          "mean_scored_tokens": 388.3,
+          "ks": 0.028
+        },
+        "q-vllm-cw1": {
+          "fpr@0.05": 0.05024769992922859,
+          "fpr@0.01": 0.012031139419674451,
+          "flagged@0.01": 17,
+          "wilson95@0.01": 0.0192,
+          "mean_scored_tokens": 222.3,
+          "ks": 0.048
+        },
+        "q-vllm-dual": {
+          "fpr@0.05": 0.0537862703467799,
+          "fpr@0.01": 0.009907997169143666,
+          "flagged@0.01": 14,
+          "wilson95@0.01": 0.0166,
+          "mean_scored_tokens": 388.3,
+          "ks": 0.044
+        },
+        "q-sglang": {
+          "fpr@0.05": 0.05449398443029016,
+          "fpr@0.01": 0.008492569002123142,
+          "flagged@0.01": 12,
+          "wilson95@0.01": 0.0148,
+          "mean_scored_tokens": 384.3,
+          "ks": 0.027
+        },
+        "g-sglang-dual": {
+          "fpr@0.05": 0.04883227176220807,
+          "fpr@0.01": 0.013446567586694975,
+          "flagged@0.01": 19,
+          "wilson95@0.01": 0.0209,
+          "mean_scored_tokens": 394.9,
+          "ks": 0.016
+        },
+        "g-vllm-cw4": {
+          "fpr@0.05": 0.04883227176220807,
+          "fpr@0.01": 0.012031139419674451,
+          "flagged@0.01": 17,
+          "wilson95@0.01": 0.0192,
+          "mean_scored_tokens": 398.9,
+          "ks": 0.02
+        }
+      },
+      "family_holm": {
+        "fpr@0.01": 0.00778485491861288,
+        "flagged@0.01": 11
+      },
+      "ablation_cw1_no_dedup_fpr@0.01": 0.00778485491861288
+    },
+    "gutenberg-de": {
+      "documents": 112,
+      "keys": {
+        "q-vllm-cw4": {
+          "fpr@0.05": 0.07142857142857142,
+          "fpr@0.01": 0.026785714285714284,
+          "flagged@0.01": 3,
+          "wilson95@0.01": 0.0758,
+          "mean_scored_tokens": 536.0,
+          "ks": 0.129
+        },
+        "q-vllm-cw1": {
+          "fpr@0.05": 0.09821428571428571,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.0332,
+          "mean_scored_tokens": 317.5,
+          "ks": 0.127
+        },
+        "q-vllm-dual": {
+          "fpr@0.05": 0.05357142857142857,
+          "fpr@0.01": 0.017857142857142856,
+          "flagged@0.01": 2,
+          "wilson95@0.01": 0.0628,
+          "mean_scored_tokens": 536.0,
+          "ks": 0.104
+        },
+        "q-sglang": {
+          "fpr@0.05": 0.026785714285714284,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.0332,
+          "mean_scored_tokens": 532.0,
+          "ks": 0.088
+        },
+        "g-sglang-dual": {
+          "fpr@0.05": 0.07142857142857142,
+          "fpr@0.01": 0.017857142857142856,
+          "flagged@0.01": 2,
+          "wilson95@0.01": 0.0628,
+          "mean_scored_tokens": 673.3,
+          "ks": 0.088
+        },
+        "g-vllm-cw4": {
+          "fpr@0.05": 0.044642857142857144,
+          "fpr@0.01": 0.008928571428571428,
+          "flagged@0.01": 1,
+          "wilson95@0.01": 0.0488,
+          "mean_scored_tokens": 677.3,
+          "ks": 0.085
+        }
+      },
+      "family_holm": {
+        "fpr@0.01": 0.017857142857142856,
+        "flagged@0.01": 2
+      },
+      "ablation_cw1_no_dedup_fpr@0.01": 0.017857142857142856
+    },
+    "eu-code-of-practice": {
+      "documents": 52,
+      "keys": {
+        "q-vllm-cw4": {
+          "fpr@0.05": 0.07692307692307693,
+          "fpr@0.01": 0.019230769230769232,
+          "flagged@0.01": 1,
+          "wilson95@0.01": 0.1012,
+          "mean_scored_tokens": 361.2,
+          "ks": 0.139
+        },
+        "q-vllm-cw1": {
+          "fpr@0.05": 0.07692307692307693,
+          "fpr@0.01": 0.019230769230769232,
+          "flagged@0.01": 1,
+          "wilson95@0.01": 0.1012,
+          "mean_scored_tokens": 183.8,
+          "ks": 0.134
+        },
+        "q-vllm-dual": {
+          "fpr@0.05": 0.09615384615384616,
+          "fpr@0.01": 0.057692307692307696,
+          "flagged@0.01": 3,
+          "wilson95@0.01": 0.1564,
+          "mean_scored_tokens": 361.2,
+          "ks": 0.201
+        },
+        "q-sglang": {
+          "fpr@0.05": 0.019230769230769232,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.0688,
+          "mean_scored_tokens": 357.2,
+          "ks": 0.109
+        },
+        "g-sglang-dual": {
+          "fpr@0.05": 0.057692307692307696,
+          "fpr@0.01": 0.019230769230769232,
+          "flagged@0.01": 1,
+          "wilson95@0.01": 0.1012,
+          "mean_scored_tokens": 357.3,
+          "ks": 0.074
+        },
+        "g-vllm-cw4": {
+          "fpr@0.05": 0.0,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.0688,
+          "mean_scored_tokens": 361.3,
+          "ks": 0.218
+        }
+      },
+      "family_holm": {
+        "fpr@0.01": 0.019230769230769232,
+        "flagged@0.01": 1
+      },
+      "ablation_cw1_no_dedup_fpr@0.01": 0.0
+    },
+    "python-source": {
+      "documents": 30,
+      "keys": {
+        "q-vllm-cw4": {
+          "fpr@0.05": 0.03333333333333333,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.1135,
+          "mean_scored_tokens": 495.9,
+          "ks": 0.128
+        },
+        "q-vllm-cw1": {
+          "fpr@0.05": 0.0,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.1135,
+          "mean_scored_tokens": 198.0,
+          "ks": 0.215
+        },
+        "q-vllm-dual": {
+          "fpr@0.05": 0.0,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.1135,
+          "mean_scored_tokens": 495.9,
+          "ks": 0.115
+        },
+        "q-sglang": {
+          "fpr@0.05": 0.03333333333333333,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.1135,
+          "mean_scored_tokens": 491.9,
+          "ks": 0.133
+        },
+        "g-sglang-dual": {
+          "fpr@0.05": 0.03333333333333333,
+          "fpr@0.01": 0.0,
+          "flagged@0.01": 0,
+          "wilson95@0.01": 0.1135,
+          "mean_scored_tokens": 569.1,
+          "ks": 0.113
+        },
+        "g-vllm-cw4": {
+          "fpr@0.05": 0.1,
+          "fpr@0.01": 0.03333333333333333,
+          "flagged@0.01": 1,
+          "wilson95@0.01": 0.1667,
+          "mean_scored_tokens": 573.1,
+          "ks": 0.256
+        }
+      },
+      "family_holm": {
+        "fpr@0.01": 0.0,
+        "flagged@0.01": 0
+      },
+      "ablation_cw1_no_dedup_fpr@0.01": 0.1
+    }
+  },
+  "positive_synthetic": {
+    "vocab": 4096,
+    "tokens": 200,
+    "sequences_per_cell": 30,
+    "cells": [
+      {
+        "logit_scale": 1.0,
+        "mean_entropy_nats": 7.82,
+        "target": "q-vllm-cw4",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -458.8
+      },
+      {
+        "logit_scale": 1.0,
+        "mean_entropy_nats": 7.82,
+        "target": "q-sglang",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -450.7
+      },
+      {
+        "logit_scale": 2.0,
+        "mean_entropy_nats": 6.34,
+        "target": "q-vllm-cw4",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -346.2
+      },
+      {
+        "logit_scale": 2.0,
+        "mean_entropy_nats": 6.34,
+        "target": "q-sglang",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -341.9
+      },
+      {
+        "logit_scale": 3.0,
+        "mean_entropy_nats": 4.51,
+        "target": "q-vllm-cw4",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -211.5
+      },
+      {
+        "logit_scale": 3.0,
+        "mean_entropy_nats": 4.51,
+        "target": "q-sglang",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -208.0
+      },
+      {
+        "logit_scale": 4.0,
+        "mean_entropy_nats": 2.95,
+        "target": "q-vllm-cw4",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -120.3
+      },
+      {
+        "logit_scale": 4.0,
+        "mean_entropy_nats": 2.95,
+        "target": "q-sglang",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -115.2
+      }
+    ]
+  },
+  "throughput": {
+    "documents": 100,
+    "candidates": 6,
+    "seconds": 2.09,
+    "documents_per_second": 47.8,
+    "candidate_tokens_per_second": 114006
+  },
+  "positive_synthetic_low_entropy": {
+    "vocab": 4096,
+    "tokens": 200,
+    "sequences_per_cell": 30,
+    "cells": [
+      {
+        "logit_scale": 8.0,
+        "mean_entropy_nats": 1.08,
+        "target": "q-vllm-cw4",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -23.4
+      },
+      {
+        "logit_scale": 12.0,
+        "mean_entropy_nats": 0.63,
+        "target": "q-vllm-cw4",
+        "detected": 30,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -8.0
+      },
+      {
+        "logit_scale": 16.0,
+        "mean_entropy_nats": 0.47,
+        "target": "q-vllm-cw4",
+        "detected": 28,
+        "routed_to_target": 30,
+        "median_log10_adjusted_p": -3.9
+      }
+    ]
+  }
+}
